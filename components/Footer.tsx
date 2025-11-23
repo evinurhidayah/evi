@@ -93,4 +93,5 @@ const Footer: React.FC = () => {
   );
 };
 
-export default Footer;
+// OPTIMASI: Mencegah re-render yang tidak perlu
+export default React.memo(Footer);

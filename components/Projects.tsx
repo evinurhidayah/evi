@@ -115,4 +115,4 @@ const Projects: React.FC<ProjectsProps> = ({ onProjectClick }) => {
   );
 };
 
-export default Projects;
+export default React.memo(Projects);

@@ -229,4 +229,5 @@ const About: React.FC = () => {
   );
 };
 
-export default About;
+// OPTIMASI: Mencegah re-render yang tidak perlu
+export default React.memo(About);

@@ -22,7 +22,7 @@ const CVPreview: React.FC<CVPreviewProps> = ({ onBack }) => {
   }, []);
 
   // CV file in public folder - accessible from root URL
-  const cvUrl = "/cv.pdf"; 
+  const cvUrl = "/EviNurHidayah.pdf"; 
 
   return (
     <motion.div 
@@ -30,6 +30,7 @@ const CVPreview: React.FC<CVPreviewProps> = ({ onBack }) => {
       animate={{ opacity: 1 }}
       exit={{ opacity: 0 }}
       transition={{ duration: 0.3 }}
+      style={{ willChange: 'opacity' }}
       className="fixed inset-0 z-50 overflow-y-auto bg-space-950/95 backdrop-blur-sm flex flex-col"
     >
       <div className="flex-1 max-w-6xl w-full mx-auto px-4 py-8 md:py-12 flex flex-col h-full">

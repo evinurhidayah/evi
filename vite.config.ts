@@ -20,17 +20,19 @@ export default defineConfig(({ mode }) => {
         }
       },
       build: {
+        target: 'esnext', // OPTIMASI: Menggunakan fitur JS modern (lebih cepat & kecil)
         rollupOptions: {
           output: {
             manualChunks: {
-              'vendor': ['react', 'react-dom'],
-              'motion': ['framer-motion'],
-              'icons': ['lucide-react'],
+              'vendor-react': ['react', 'react-dom'],
+              'vendor-motion': ['framer-motion'],
+              'vendor-icons': ['lucide-react'],
             }
           }
         },
         chunkSizeWarningLimit: 1000,
-        minify: 'esbuild',
+        minify: 'esbuild', // Esbuild 10-100x lebih cepat dari terser
+        cssCodeSplit: true, // OPTIMASI: CSS di-load hanya saat dibutuhkan
       }
     };
 });

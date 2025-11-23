@@ -33,6 +33,7 @@ const ProjectDetail: React.FC<ProjectDetailProps> = ({ project, onBack }) => {
       animate={{ opacity: 1 }}
       exit={{ opacity: 0 }}
       transition={{ duration: 0.3 }}
+      style={{ willChange: 'opacity' }}
       className="fixed inset-0 z-50 overflow-y-auto bg-space-950/95 backdrop-blur-sm"
     >
       <div className="max-w-5xl mx-auto px-4 py-12 min-h-screen relative">

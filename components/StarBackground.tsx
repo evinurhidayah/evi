@@ -1,31 +1,9 @@
 
-import React, { useMemo } from 'react';
+import React from 'react';
 
+// OPTIMASI EKSTRIM: Gunakan pure CSS untuk bintang (0 DOM nodes, 0 JS)
+// Background-image dengan radial-gradient jauh lebih ringan dari ratusan <div>
 const StarBackground: React.FC = () => {
-  // Generate static stars
-  const stars = useMemo(() => {
-    return Array.from({ length: 100 }).map((_, i) => ({
-      id: i,
-      top: `${Math.random() * 100}%`,
-      left: `${Math.random() * 100}%`,
-      size: `${Math.random() * 2 + 1}px`,
-      animationDelay: `${Math.random() * 5}s`,
-      opacity: Math.random() * 0.7 + 0.3,
-      color: Math.random() > 0.8 ? '#ff99cc' : '#ffffff' // Occasional pink stars
-    }));
-  }, []);
-
-  // Generate shooting stars
-  const shootingStars = useMemo(() => {
-    return Array.from({ length: 4 }).map((_, i) => ({
-      id: i,
-      top: `${Math.random() * 60}%`, // Start mostly in top half
-      left: `${Math.random() * 100}%`,
-      delay: `${Math.random() * 10 + 2}s`,
-      duration: `${Math.random() * 2 + 3}s`,
-    }));
-  }, []);
-
   return (
     <div className="fixed inset-0 z-0 pointer-events-none overflow-hidden">
       {/* Intense Deep Pink/Purple Nebula Gradients - GPU Optimized */}
@@ -33,42 +11,56 @@ const StarBackground: React.FC = () => {
       <div className="absolute bottom-[-10%] right-[-10%] w-[800px] h-[800px] bg-nebula-deep/20 rounded-full blur-[130px] mix-blend-screen animate-pulse-glow transform-gpu will-change-transform" style={{ animationDelay: '2s' }} />
       <div className="absolute top-1/3 left-1/2 transform -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] bg-nebula-pink/10 rounded-full blur-[100px] mix-blend-overlay transform-gpu" />
 
-      {/* Regular Stars */}
-      {stars.map((star) => (
-        <div
-          key={`star-${star.id}`}
-          className="absolute rounded-full animate-twinkle will-change-opacity"
-          style={{
-            top: star.top,
-            left: star.left,
-            width: star.size,
-            height: star.size,
-            backgroundColor: star.color,
-            animationDelay: star.animationDelay,
-            opacity: star.opacity,
-            boxShadow: `0 0 ${star.size} ${star.color}`,
-            transform: 'translateZ(0)' // Force GPU layer
-          }}
-        />
-      ))}
+      {/* Layer 1: Static Stars (Pure CSS - NO DOM NODES!) */}
+      <div 
+        className="absolute inset-0 opacity-70"
+        style={{
+          backgroundImage: `
+            radial-gradient(2px 2px at 20% 30%, white, transparent),
+            radial-gradient(2px 2px at 60% 70%, white, transparent),
+            radial-gradient(1px 1px at 50% 50%, white, transparent),
+            radial-gradient(1px 1px at 80% 10%, white, transparent),
+            radial-gradient(2px 2px at 90% 60%, white, transparent),
+            radial-gradient(1px 1px at 33% 80%, white, transparent),
+            radial-gradient(1px 1px at 15% 90%, white, transparent),
+            radial-gradient(2px 2px at 40% 20%, white, transparent),
+            radial-gradient(1px 1px at 70% 40%, white, transparent),
+            radial-gradient(1px 1px at 25% 60%, white, transparent),
+            radial-gradient(2px 2px at 85% 85%, white, transparent),
+            radial-gradient(1px 1px at 10% 50%, white, transparent),
+            radial-gradient(1.5px 1.5px at 45% 15%, #ff99cc, transparent),
+            radial-gradient(1.5px 1.5px at 65% 55%, #ff99cc, transparent)
+          `,
+          backgroundSize: '200px 200px, 300px 300px, 250px 250px, 400px 400px, 350px 350px, 280px 280px, 320px 320px, 380px 380px, 220px 220px, 340px 340px, 290px 290px, 310px 310px, 270px 270px, 360px 360px',
+          backgroundPosition: '0 0, 40px 60px, 130px 270px, 70px 100px, 150px 50px, 220px 180px, 90px 220px, 180px 120px, 260px 200px, 110px 160px, 200px 80px, 50px 240px, 170px 30px, 240px 140px'
+        }}
+      />
 
-      {/* Shooting Stars */}
-      {shootingStars.map((star) => (
-        <div
-          key={`shoot-${star.id}`}
-          className="absolute h-[2px] bg-gradient-to-r from-transparent via-white to-transparent animate-shoot"
-          style={{
-            top: star.top,
-            left: star.left,
-            width: '100px',
-            animationDelay: star.delay,
-            animationDuration: star.duration,
-            opacity: 0, // Starts invisible
-          }}
-        />
-      ))}
+      {/* Layer 2: Twinkling Stars */}
+      {/* <div 
+        className="absolute inset-0 opacity-50 animate-twinkle"
+        style={{
+          backgroundImage: `
+            radial-gradient(1.5px 1.5px at 30% 25%, rgba(255,255,255,0.9), transparent),
+            radial-gradient(1.5px 1.5px at 75% 75%, rgba(255,255,255,0.9), transparent),
+            radial-gradient(2px 2px at 50% 45%, rgba(255,153,204,0.8), transparent),
+            radial-gradient(1px 1px at 15% 65%, rgba(255,255,255,0.7), transparent),
+            radial-gradient(1px 1px at 85% 35%, rgba(255,255,255,0.7), transparent)
+          `,
+          backgroundSize: '350px 350px, 400px 400px, 300px 300px, 330px 330px, 370px 370px',
+          backgroundPosition: '0 0, 60px 90px, 140px 200px, 100px 50px, 180px 150px',
+          animationDuration: '4s'
+        }}
+      /> */}
+
+      {/* Layer 3: Shooting Stars (minimal untuk performa) */}
+      <div className="absolute top-[20%] left-[10%] h-[2px] w-[100px] bg-gradient-to-r from-transparent via-white to-transparent animate-shoot opacity-0" style={{ animationDelay: '3s' }} />
+      <div className="absolute top-[50%] left-[60%] h-[2px] w-[100px] bg-gradient-to-r from-transparent via-white to-transparent animate-shoot opacity-0" style={{ animationDelay: '7s' }} />
+      <div className="absolute top-[30%] left-[80%] h-[2px] w-[100px] bg-gradient-to-r from-transparent via-white to-transparent animate-shoot opacity-0" style={{ animationDelay: '12s' }} />
     </div>
   );
 };
 
-export default StarBackground;
+// OPTIMASI: React.memo mencegah re-render yang tidak perlu
+// Komponen ini PURE (no props, no state) - tidak akan pernah re-render
+export default React.memo(StarBackground);

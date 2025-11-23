@@ -26,7 +26,7 @@ const Hero: React.FC<HeroProps> = ({ onOpenCV }) => {
         
         <h1 className="relative text-6xl md:text-8xl font-bold font-sans tracking-tight mb-4 text-white drop-shadow-[0_0_25px_rgba(255,0,204,0.6)]">
           <span className="text-transparent bg-clip-text bg-gradient-to-r from-white via-nebula-pink via-nebula-deep to-nebula-cyan bg-[length:200%_auto] animate-magic-flow pb-2 block">
-            Evi
+            Evi Nur Hidayah
           </span>
         </h1>
         
@@ -73,4 +73,5 @@ const Hero: React.FC<HeroProps> = ({ onOpenCV }) => {
   );
 };
 
-export default Hero;
+// OPTIMASI: Mencegah re-render saat komponen lain berubah
+export default React.memo(Hero);

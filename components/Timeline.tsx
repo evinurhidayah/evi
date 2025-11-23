@@ -1,5 +1,5 @@
 import React, { useRef } from 'react';
-import { motion, useScroll, useTransform, useSpring } from 'framer-motion';
+import { motion, useScroll, useSpring, useReducedMotion } from 'framer-motion';
 import { Search, FileText, PenTool } from 'lucide-react';
 import { ProcessStep } from '../types';
 
@@ -29,25 +29,46 @@ const MotionDiv = motion.div as any;
 
 const Timeline: React.FC = () => {
   const containerRef = useRef<HTMLDivElement>(null);
+  const prefersReducedMotion = useReducedMotion();
   
-  // Scroll progress logic
+  // OPTIMASI: Scroll progress logic dengan smooth spring
   const { scrollYProgress } = useScroll({
     target: containerRef,
     offset: ["start center", "end center"]
   });
 
+  // OPTIMASI: useSpring dengan reduced damping untuk performa lebih baik
   const scaleY = useSpring(scrollYProgress, {
     stiffness: 100,
     damping: 30,
     restDelta: 0.001
   });
 
+  const progressScale = prefersReducedMotion ? 1 : scaleY;
+
+  const headerMotionProps = prefersReducedMotion
+    ? { viewport: { once: true } }
+    : {
+        initial: { opacity: 0 },
+        whileInView: { opacity: 1 },
+        viewport: { once: true },
+        transition: { duration: 0.6 }
+      };
+
+  const getStepMotionProps = (index: number) =>
+    prefersReducedMotion
+      ? { viewport: { once: true } }
+      : {
+          initial: { opacity: 0, y: 50 },
+          whileInView: { opacity: 1, y: 0 },
+          viewport: { once: true, margin: "-100px" },
+          transition: { duration: 0.7, delay: index * 0.2 }
+        };
+
   return (
     <section ref={containerRef} className="relative z-10 py-24 px-4 max-w-5xl mx-auto overflow-hidden">
       <MotionH3
-        initial={{ opacity: 0 }}
-        whileInView={{ opacity: 1 }}
-        viewport={{ once: true }}
+        {...headerMotionProps}
         className="text-4xl font-bold text-center mb-20 text-white font-sans drop-shadow-[0_0_10px_rgba(255,0,204,0.5)]"
       >
         My Process
@@ -67,17 +88,19 @@ const Timeline: React.FC = () => {
           <div className="absolute inset-0 bg-white/5 rounded-full" />
 
           {/* Scroll Progress Fill Line - Magical Gradient */}
-          <MotionDiv 
-            style={{ scaleY, originY: 0 }}
+          <MotionDiv
+            style={{ scaleY: progressScale, originY: 0, willChange: 'transform' }}
             className="absolute inset-0 w-full bg-gradient-to-b from-nebula-pink via-nebula-deep to-nebula-cyan rounded-full shadow-[0_0_20px_rgba(183,0,255,0.8)]"
           />
 
           {/* Continuous Flowing Energy Pulse */}
-          <MotionDiv
-            animate={{ top: ["-10%", "110%"], opacity: [0, 1, 0] }}
-            transition={{ duration: 3, repeat: Infinity, ease: "easeInOut" }}
-            className="absolute left-0 w-full h-[150px] bg-gradient-to-b from-transparent via-white to-transparent blur-sm"
-          />
+          {!prefersReducedMotion && (
+            <MotionDiv
+              animate={{ top: ["-10%", "110%"], opacity: [0, 1, 0] }}
+              transition={{ duration: 3, repeat: Infinity, ease: "easeInOut" }}
+              className="absolute left-0 w-full h-[150px] bg-gradient-to-b from-transparent via-white to-transparent blur-sm"
+            />
+          )}
         </div>
         
         <div className="flex flex-col gap-24 relative">
@@ -86,10 +109,7 @@ const Timeline: React.FC = () => {
             return (
               <MotionDiv 
                 key={step.id}
-                initial={{ opacity: 0, y: 50 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, margin: "-100px" }}
-                transition={{ duration: 0.7, delay: index * 0.2 }}
+                  {...getStepMotionProps(index)}
                 className={`flex flex-col md:flex-row items-center gap-8 ${isEven ? 'md:flex-row' : 'md:flex-row-reverse'}`}
               >
                 {/* Content Card */}
@@ -123,4 +143,5 @@ const Timeline: React.FC = () => {
   );
 };
 
-export default Timeline;
+// OPTIMASI: Mencegah re-render yang tidak perlu
+export default React.memo(Timeline);
