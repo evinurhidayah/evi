@@ -1,0 +1,147 @@
+
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    
+    <!-- SEO Meta Tags -->
+    <meta name="description" content="Evi - System Analyst Portfolio. Architecting digital solutions with expertise in UML, BPMN, SQL, and API design. Transforming complex requirements into elegant system architectures." />
+    <meta name="keywords" content="System Analyst, Business Analyst, UML, BPMN, API Design, SQL, Database Design, Portfolio, Evi, Software Architecture" />
+    <meta name="author" content="Evi" />
+    
+    <!-- Open Graph Meta Tags (Facebook, LinkedIn) -->
+    <meta property="og:title" content="Evi - System Analyst Portfolio" />
+    <meta property="og:description" content="Translating complex requirements into elegant system architectures. Explore my work in system analysis, UML, BPMN, and API design." />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://evi.vercel.app" />
+    <meta property="og:image" content="https://evi.vercel.app/og-image.png" />
+    
+    <!-- Twitter Card Meta Tags -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Evi - System Analyst Portfolio" />
+    <meta name="twitter:description" content="Architecting digital solutions with expertise in UML, BPMN, SQL, and API design" />
+    <meta name="twitter:image" content="https://evi.vercel.app/og-image.png" />
+    <meta name="twitter:creator" content="@evinur" />
+    
+    <!-- Favicon -->
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="alternate icon" href="/favicon.ico" />
+    
+    <title>Evi - System Analyst</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&family=Space+Grotesk:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            fontFamily: {
+              sans: ['Outfit', 'sans-serif'],
+              mono: ['Space Grotesk', 'monospace'],
+            },
+            colors: {
+              space: {
+                950: '#0f0518', // Deepest purple/black
+                900: '#1a0b2e', // Deep dark pink/purple
+                800: '#2d1b4e',
+              },
+              nebula: {
+                pink: '#ff00cc',
+                deep: '#b700ff',
+                light: '#ff99cc',
+                cyan: '#00f0ff',
+              }
+            },
+            animation: {
+              'spin-slow': 'spin 30s linear infinite',
+              'float': 'float 6s ease-in-out infinite',
+              'twinkle': 'twinkle 4s ease-in-out infinite',
+              'shoot': 'shoot 3s ease-out infinite',
+              'pulse-glow': 'pulse-glow 4s ease-in-out infinite',
+              'magic-flow': 'magic-flow 3s linear infinite',
+            },
+            keyframes: {
+              float: {
+                '0%, 100%': { transform: 'translateY(0)' },
+                '50%': { transform: 'translateY(-20px)' },
+              },
+              twinkle: {
+                '0%, 100%': { opacity: '0.3', transform: 'scale(0.8)' },
+                '50%': { opacity: '1', transform: 'scale(1.2)' },
+              },
+              shoot: {
+                '0%': { transform: 'translateX(0) translateY(0) rotate(45deg)', opacity: 1 },
+                '70%': { opacity: 1 },
+                '100%': { transform: 'translateX(300px) translateY(300px) rotate(45deg)', opacity: 0 },
+              },
+              'pulse-glow': {
+                '0%, 100%': { opacity: 0.5, transform: 'scale(1)' },
+                '50%': { opacity: 0.8, transform: 'scale(1.1)' },
+              },
+              'magic-flow': {
+                '0%': { 'background-position': '0% 50%' },
+                '100%': { 'background-position': '200% 50%' }, // Smoother infinite flow
+              }
+            }
+          },
+        },
+      }
+    </script>
+    <style>
+      body {
+        /* Deep Pink Radial Gradient */
+        background: radial-gradient(circle at center, #1a0b2e 0%, #0f0518 100%);
+        color: white;
+        overflow-x: hidden;
+        -webkit-font-smoothing: antialiased;
+        -moz-osx-font-smoothing: grayscale;
+        text-rendering: optimizeLegibility;
+      }
+      
+      /* Performance Optimizations */
+      .gpu-accelerated {
+        transform: translateZ(0);
+        will-change: transform, opacity;
+        backface-visibility: hidden;
+      }
+
+      /* Custom scrollbar */
+      ::-webkit-scrollbar {
+        width: 8px;
+      }
+      ::-webkit-scrollbar-track {
+        background: #0f0518;
+      }
+      ::-webkit-scrollbar-thumb {
+        background: #b700ff;
+        border-radius: 4px;
+      }
+      ::-webkit-scrollbar-thumb:hover {
+        background: #ff00cc;
+      }
+      
+      /* Only hide cursor on desktop/non-touch where MagicCursor is visible */
+      @media (min-width: 768px) {
+        a, button, .cursor-pointer {
+          cursor: none;
+        }
+      }
+    </style>
+  <script type="importmap">
+{
+  "imports": {
+    "react/": "https://aistudiocdn.com/react@^19.2.0/",
+    "react": "https://aistudiocdn.com/react@^19.2.0",
+    "react-dom/": "https://aistudiocdn.com/react-dom@^19.2.0/",
+    "framer-motion": "https://aistudiocdn.com/framer-motion@^12.23.24",
+    "lucide-react": "https://aistudiocdn.com/lucide-react@^0.554.0"
+  }
+}
+</script>
+<link rel="stylesheet" href="/index.css">
+</head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/index.tsx"></script>
+  </body>
+</html>
